@@ -1,0 +1,27 @@
+# Render Blueprint – Sales Intelligence Automation
+# Free tier: use web service + external cron to hit /run on Friday 4 PM
+# See RENDER_DEPLOYMENT.md for setup
+
+services:
+  # Web service (FREE TIER) – external cron pings /run on schedule
+  - type: web
+    name: sales-intelligence
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn web:app -b 0.0.0.0:$PORT
+    envVars:
+      - key: CSV_SALES_URL
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: EMAIL_ADDRESS
+        sync: false
+      - key: EMAIL_APP_PASSWORD
+        sync: false
+      - key: REPORT_EMAIL_TO
+        sync: false
+      - key: EMAIL_CC
+        sync: false
+      - key: CRON_SECRET
+        generateValue: true
